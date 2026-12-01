@@ -1,0 +1,8 @@
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.parquet
+.env
+commerce360/backend/data/
+commerce360/benchmarks/data/
