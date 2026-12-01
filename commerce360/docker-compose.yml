@@ -1,0 +1,166 @@
+# Profile-based Docker Compose for Commerce360.
+# Run only what you need:
+#   docker compose --profile postgres up -d
+#   docker compose --profile redis up -d
+
+services:
+  # Phase 1 & 6 & 9: PostgreSQL + pgvector + PostGIS
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: ["postgres"]
+    container_name: c360-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-commerce360}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-commerce360_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-commerce360}
+    ports:
+      - "5432:5432"
+    volumes:
+      - c360_pg_data:/var/lib/postgresql/data
+      - ./database/schemas:/docker-entrypoint-initdb.d:ro
+
+  # Phase 1 Comparison: MySQL
+  mysql:
+    image: mysql:8.4
+    profiles: ["mysql"]
+    container_name: c360-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${POSTGRES_PASSWORD:-commerce360_dev}
+      MYSQL_DATABASE: commerce360
+    ports:
+      - "3306:3306"
+    volumes:
+      - c360_mysql_data:/var/lib/mysql
+
+  # Phase 3: MongoDB
+  mongo:
+    image: mongo:7
+    profiles: ["mongo"]
+    container_name: c360-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - c360_mongo_data:/data/db
+
+  # Phase 4: In-Memory Caching Alternatives (run one at a time on port 6379)
+  redis:
+    image: redis:7-alpine
+    profiles: ["redis"]
+    container_name: c360-redis
+    ports:
+      - "6379:6379"
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    profiles: ["valkey"]
+    container_name: c360-valkey
+    ports:
+      - "6379:6379"
+
+  dragonfly:
+    image: docker.dragonflydb.io/dragonflydb/dragonfly:latest
+    profiles: ["dragonfly"]
+    container_name: c360-dragonfly
+    ulimits:
+      memlock: -1
+    ports:
+      - "6379:6379"
+
+  # Phase 5: OpenSearch (single-node dev mode)
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    profiles: ["opensearch"]
+    container_name: c360-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - c360_os_data:/usr/share/opensearch/data
+
+  # Phase 6: Qdrant Vector DB
+  qdrant:
+    image: qdrant/qdrant:latest
+    profiles: ["qdrant"]
+    container_name: c360-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - c360_qdrant_data:/qdrant/storage
+
+  # Phase 7: Neo4j Graph DB
+  neo4j:
+    image: neo4j:5-community
+    profiles: ["neo4j"]
+    container_name: c360-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/commerce360_dev
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - c360_neo4j_data:/data
+
+  # Phase 8: Apache Cassandra (single-node dev)
+  cassandra:
+    image: cassandra:5.0
+    profiles: ["cassandra"]
+    container_name: c360-cassandra
+    environment:
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    ports:
+      - "9042:9042"
+    volumes:
+      - c360_cassandra_data:/var/lib/cassandra
+
+  # Phase 9: TimescaleDB
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    profiles: ["timescaledb"]
+    container_name: c360-timescaledb
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-commerce360}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-commerce360_dev}
+      POSTGRES_DB: commerce360_ts
+    ports:
+      - "5433:5432"
+    volumes:
+      - c360_ts_data:/var/lib/postgresql/data
+
+  # Phase 10: ClickHouse OLAP
+  clickhouse:
+    image: clickhouse/clickhouse-server:24-alpine
+    profiles: ["clickhouse"]
+    container_name: c360-clickhouse
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - c360_ch_data:/var/lib/clickhouse
+
+  # Phase 11: CockroachDB (single-node dev)
+  cockroachdb:
+    image: cockroachdb/cockroach:v24.1.6
+    profiles: ["cockroachdb"]
+    container_name: c360-cockroachdb
+    command: start-single-node --insecure
+    ports:
+      - "26257:26257"
+      - "8081:8080"
+    volumes:
+      - c360_crdb_data:/cockroach/cockroach-data
+
+volumes:
+  c360_pg_data:
+  c360_mysql_data:
+  c360_mongo_data:
+  c360_os_data:
+  c360_qdrant_data:
+  c360_neo4j_data:
+  c360_cassandra_data:
+  c360_ts_data:
+  c360_ch_data:
+  c360_crdb_data:
