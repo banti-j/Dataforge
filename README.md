@@ -1,29 +1,30 @@
-# DataForge — Modern Databases & Polyglot Engineering
+# DataForge — Modern Databases & Multi-Database Engineering
 
-This repository is organized into **two independent branches**, with `main` serving as the combined overview and index.
+> **Why aren't the project folders shown here on `main`?**  
+> In Git, each branch holds a separate part of the repository. **`main`** is the clean combined entry point & architecture overview. Switch branches using the branch dropdown (`main ▾`) at the top-left of GitHub or the links below to explore each part's full codebase.
 
 ---
 
 ## Repository Branches
 
-| Branch | Part | Purpose | Contents |
+| Branch | Part | Direct GitHub Link | What It Contains |
 | :--- | :--- | :--- | :--- |
-| **`main`** | Combined Overview | Index & roadmap combining both parts | This `README.md` + `.gitignore` |
-| **`database-learning-kit`** | Part 1 | Conceptual & hands-on database selection guide | `README.md`, `guides/`, `examples/`, `docker-compose.yml` |
-| **`commerce360`** | Part 2 | Full-stack multi-database engineering platform | `README.md`, `commerce360/` (Go API, Next.js UI, Python AI, Labs, Docs) |
+| **`main`** | Overview | [View `main`](https://github.com/banti-j/Dataforge/tree/main) | Combined architecture, diagrams & navigation |
+| **`database-learning-kit`** | **Part 1** | [Open `database-learning-kit`](https://github.com/banti-j/Dataforge/tree/database-learning-kit) | Conceptual & hands-on database selection guides (`guides/`, `examples/`, `docker-compose.yml`) |
+| **`commerce360`** | **Part 2** | [Open `commerce360`](https://github.com/banti-j/Dataforge/tree/commerce360) | Full-stack **Commerce360** platform (`commerce360/`: Go API, Next.js UI, Python AI, Labs, Docs) |
 
 ---
 
 ## Part 1: Database Learning Kit (`database-learning-kit` branch)
 
-Learn **all the most widely used and modern databases**, how they work internally, and **when to use which database and why**:
-- **Relational & Edge:** PostgreSQL, SQLite, Turso (libSQL)
-- **NoSQL (KV, Document, Wide-Column):** Redis / Valkey, MongoDB, Cassandra / ScyllaDB
-- **Analytics & Time-Series:** ClickHouse, DuckDB, TimescaleDB
-- **Search, Graph & Vector:** Elasticsearch / OpenSearch, Neo4j, Qdrant / `pgvector`
-- **Hands-On Examples:** Zero-setup Python sandbox (`examples/local_sandbox.py`), side-by-side polyglot queries (`examples/polyglot_queries.md`), and Docker Compose stack.
+![Part 1 Polyglot Database Architecture](assets/part1-database-architecture.svg)
 
-Switch to Part 1:
+### Why It Exists & What You Will Learn
+Modern applications rarely rely on a single database for everything. Part 1 teaches **polyglot persistence** — understanding how 11+ database paradigms work internally, their trade-offs (CAP theorem, row vs. columnar storage, B-Trees vs. LSM-Trees vs. HNSW vs. inverted indexes), and **when to use which database and why**.
+
+- **Guides (`guides/`):** Relational & Edge (`PostgreSQL`, `SQLite`, `Turso`), NoSQL (`Redis/Valkey`, `MongoDB`, `Cassandra/ScyllaDB`), Analytics & Time-Series (`ClickHouse`, `DuckDB`, `TimescaleDB`), Search/Graph/Vector (`OpenSearch`, `Neo4j`, `Qdrant/pgvector`), and a 5-question **Decision Framework**.
+- **Runnable Sandbox (`examples/local_sandbox.py`):** Zero-dependency Python demo comparing ACID OLTP, columnar OLAP, inverted-index search, cosine vector similarity, and graph BFS.
+
 ```powershell
 git checkout database-learning-kit
 ```
@@ -32,20 +33,22 @@ git checkout database-learning-kit
 
 ## Part 2: Commerce360 — Multi-Database Engineering Platform (`commerce360` branch)
 
-A complete **Smart Bicycle Retail, Wholesale, Inventory, Repair & Database Engineering Platform** built across 14 progressive phases (`V0.1` → `V12.0`):
-- **Frontend (`Next.js + TypeScript + Tailwind`):** Customer Portal, RBAC Admin Portal, and interactive **Database Engineering Lab**
-- **Backend (`Golang`):** Modular monolith with JWT/RBAC, atomic order/stock locks, idempotent offline sync, fuzzy search, graph recommendations, spatial store discovery, and a swappable `Cache` / RESP2 adapter
-- **AI & Analytics (`Python FastAPI`):** Local RAG with live price/stock verification, voice assistant endpoint, and PyArrow Parquet ETL
-- **Profile-Based Docker Compose:** Run one database at a time (`postgres`, `mysql`, `mongo`, `redis`, `valkey`, `dragonfly`, `opensearch`, `qdrant`, `neo4j`, `cassandra`, `timescaledb`, `clickhouse`, `cockroachdb`)
+![Part 2 Commerce360 System Architecture](assets/part2-commerce360-architecture.svg)
 
-Switch to Part 2:
+### Why It Exists & What You Will Learn
+Instead of building 20 disconnected toy demos, **Commerce360** models one realistic **Smart Bicycle Retail, Wholesale, Inventory & Repair Platform** across **14 progressive engineering phases (`V0.1` → `V12.0`)**:
+
+- **Customer Portal, RBAC Admin Portal & Interactive Database Lab** in **Next.js + TypeScript + Tailwind CSS**.
+- **Golang Modular Monolith (`:8080`)** with JWT/RBAC, atomic order/stock locks, idempotent offline POS sync, fuzzy search, graph recommendations, spatial store discovery, Transactional Outbox events, Prometheus `/metrics`, and a swappable `Cache` / RESP2 TCP adapter.
+- **Python FastAPI AI & Analytics Service (`:8000`)** with semantic RAG + live price/stock verification, voice assistant endpoint, and PyArrow Parquet OLAP ETL.
+- **Independent Docker Compose Profiles** so limited-RAM laptops can spin up one database at a time (`postgres`, `mysql`, `mongo`, `redis`, `valkey`, `dragonfly`, `opensearch`, `qdrant`, `neo4j`, `cassandra`, `timescaledb`, `clickhouse`, `cockroachdb`).
+
 ```powershell
 git checkout commerce360
 ```
 
 ---
 
-## Golden Rule of Database Selection
-
-> **Start with PostgreSQL.**  
-> Add a specialized database only when you hit a measured bottleneck (latency, scale, query shape, or cost) that PostgreSQL cannot solve cleanly.
+## Privacy & Security Note
+- Real `.env` files, private keys (`*.key`, `*.pem`), local SQLite/DB files (`*.db`, `*.sqlite`), and runtime data directories are excluded via `.gitignore` and are never committed to GitHub.
+- Note that `.gitignore` itself is a standard public Git configuration file (it contains no secrets — only filename patterns telling Git what to keep private).
