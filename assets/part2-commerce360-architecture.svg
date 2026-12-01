@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="500" rx="14" fill="#0b1120"/>
+  <text x="480" y="36" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">Part 2: Commerce360 — Multi-Database Engineering Platform</text>
+  <text x="480" y="58" text-anchor="middle" fill="#94a3b8" font-size="13">Smart Bicycle Retail, Wholesale, Inventory, AI RAG &amp; Interactive Database Lab</text>
+
+  <!-- Frontend -->
+  <rect x="180" y="78" width="600" height="62" rx="10" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="480" y="103" text-anchor="middle" fill="#c7d2fe" font-size="15" font-weight="700">Next.js 15 + TypeScript + Tailwind CSS (:3000)</text>
+  <text x="480" y="125" text-anchor="middle" fill="#94a3b8" font-size="12">Customer Portal  ·  RBAC Admin Portal  ·  Database Engineering Lab  ·  Learning Guide</text>
+
+  <!-- Arrows down -->
+  <line x1="340" y1="140" x2="260" y2="180" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="620" y1="140" x2="700" y2="180" stroke="#10b981" stroke-width="2"/>
+  <text x="275" y="165" fill="#38bdf8" font-size="11">REST + JWT</text>
+  <text x="675" y="165" fill="#34d399" font-size="11">RAG &amp; Voice</text>
+
+  <!-- Go Backend -->
+  <rect x="40" y="180" width="430" height="130" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="255" y="206" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">Golang Modular Monolith (:8080)</text>
+  <text x="255" y="228" text-anchor="middle" fill="#cbd5e1" font-size="12">Auth &amp; RBAC (HMAC-SHA256)  ·  Prometheus /metrics</text>
+  <text x="255" y="248" text-anchor="middle" fill="#94a3b8" font-size="11">ACID Order &amp; Stock Lock  ·  Idempotent Offline POS Sync</text>
+  <text x="255" y="266" text-anchor="middle" fill="#94a3b8" font-size="11">Fuzzy Levenshtein Search  ·  Graph Co-Purchase Recs</text>
+  <text x="255" y="284" text-anchor="middle" fill="#94a3b8" font-size="11">Haversine Spatial Stores  ·  Transactional Outbox &amp; Audit</text>
+  <text x="255" y="302" text-anchor="middle" fill="#7dd3fc" font-size="11">Swappable Cache Interface + RESP2 TCP + Live Benchmark Lab</text>
+
+  <!-- Python AI Service -->
+  <rect x="510" y="180" width="410" height="130" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+  <text x="715" y="206" text-anchor="middle" fill="#34d399" font-size="15" font-weight="700">Python FastAPI AI &amp; OLAP Service (:8000)</text>
+  <text x="715" y="228" text-anchor="middle" fill="#cbd5e1" font-size="12">Semantic RAG Pipeline (/api/v1/rag/query)</text>
+  <text x="715" y="248" text-anchor="middle" fill="#94a3b8" font-size="11">Embeddings + Cosine / FAISS / ChromaDB</text>
+  <text x="715" y="266" text-anchor="middle" fill="#94a3b8" font-size="11">Live Price &amp; Stock Verification against Go API</text>
+  <text x="715" y="284" text-anchor="middle" fill="#94a3b8" font-size="11">Ollama Local LLM + Voice Assistant Endpoint</text>
+  <text x="715" y="302" text-anchor="middle" fill="#6ee7b7" font-size="11">PyArrow / Pandas Parquet OLAP Analytics</text>
+
+  <!-- Live Price Check arrow -->
+  <line x1="510" y1="245" x2="470" y2="245" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4"/>
+
+  <!-- Bottom Storage & Labs Layer -->
+  <rect x="40" y="345" width="280" height="105" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="180" y="370" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Local Persistent &amp; Embedded Labs</text>
+  <text x="180" y="392" text-anchor="middle" fill="#94a3b8" font-size="11">Phase 0: CSV/JSON Go CLI</text>
+  <text x="180" y="410" text-anchor="middle" fill="#94a3b8" font-size="11">Phase 2: SQLite Offline POS Sync</text>
+  <text x="180" y="428" text-anchor="middle" fill="#94a3b8" font-size="11">Phase 6 &amp; 12: FAISS/Chroma + Parquet ETL</text>
+
+  <rect x="340" y="345" width="580" height="105" rx="10" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <text x="630" y="370" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Profile-Based Docker Compose Stack (Run 1 DB at a Time)</text>
+  <text x="630" y="394" text-anchor="middle" fill="#cbd5e1" font-size="11">PostgreSQL (pgvector)  ·  MySQL  ·  MongoDB  ·  Redis / Valkey / Dragonfly</text>
+  <text x="630" y="414" text-anchor="middle" fill="#cbd5e1" font-size="11">OpenSearch  ·  Qdrant  ·  Neo4j  ·  Cassandra  ·  TimescaleDB</text>
+  <text x="630" y="434" text-anchor="middle" fill="#cbd5e1" font-size="11">ClickHouse  ·  CockroachDB  (TCP/HTTP Health Probes in Database Lab)</text>
+
+  <text x="480" y="480" text-anchor="middle" fill="#64748b" font-size="11">Branch: commerce360  |  14 Phases (V0.1 to V12.0) + Verified Benchmarks &amp; Tests</text>
+</svg>
