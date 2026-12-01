@@ -1,0 +1,8 @@
+# Optional Python clients if you spin up the Docker stack:
+psycopg[binary]>=3.2.0
+redis>=5.0.0
+pymongo>=4.8.0
+clickhouse-connect>=0.7.0
+qdrant-client>=1.11.0
+neo4j>=5.23.0
+duckdb>=1.1.0
