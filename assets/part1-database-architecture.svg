@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="460" rx="14" fill="#0f172a"/>
+  <text x="480" y="38" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="700">Part 1: DataForge Polyglot Database Architecture</text>
+  <text x="480" y="60" text-anchor="middle" fill="#94a3b8" font-size="13">One Application Domain — Selecting the Right Database for Each Workload</text>
+
+  <!-- API Gateway -->
+  <rect x="330" y="80" width="300" height="48" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="480" y="109" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="600">API Gateway / Application Layer</text>
+
+  <!-- Connectors -->
+  <line x1="480" y1="128" x2="480" y2="155" stroke="#475569" stroke-width="2"/>
+  <line x1="115" y1="155" x2="845" y2="155" stroke="#475569" stroke-width="2"/>
+  <line x1="115" y1="155" x2="115" y2="180" stroke="#475569" stroke-width="2"/>
+  <line x1="300" y1="155" x2="300" y2="180" stroke="#475569" stroke-width="2"/>
+  <line x1="480" y1="155" x2="480" y2="180" stroke="#475569" stroke-width="2"/>
+  <line x1="660" y1="155" x2="660" y2="180" stroke="#475569" stroke-width="2"/>
+  <line x1="845" y1="155" x2="845" y2="180" stroke="#475569" stroke-width="2"/>
+
+  <!-- Row 1 Cards -->
+  <rect x="30" y="180" width="170" height="96" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="115" y="206" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">PostgreSQL</text>
+  <text x="115" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11">Relational OLTP (ACID)</text>
+  <text x="115" y="246" text-anchor="middle" fill="#94a3b8" font-size="10">Orders, Auth, Inventory</text>
+  <text x="115" y="262" text-anchor="middle" fill="#94a3b8" font-size="10">JSONB + pgvector + PostGIS</text>
+
+  <rect x="215" y="180" width="170" height="96" rx="10" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="300" y="206" text-anchor="middle" fill="#fb7185" font-size="14" font-weight="700">Redis / Valkey</text>
+  <text x="300" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11">In-Memory Key-Value</text>
+  <text x="300" y="246" text-anchor="middle" fill="#94a3b8" font-size="10">Sub-ms Cache, Sessions</text>
+  <text x="300" y="262" text-anchor="middle" fill="#94a3b8" font-size="10">Rate Limits, Leaderboards</text>
+
+  <rect x="395" y="180" width="170" height="96" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="480" y="206" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="700">MongoDB</text>
+  <text x="480" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11">Document Store (BSON)</text>
+  <text x="480" y="246" text-anchor="middle" fill="#94a3b8" font-size="10">Polymorphic Catalogs</text>
+  <text x="480" y="262" text-anchor="middle" fill="#94a3b8" font-size="10">Nested Product Specs</text>
+
+  <rect x="575" y="180" width="170" height="96" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="660" y="206" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">OpenSearch / ES</text>
+  <text x="660" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11">Inverted-Index Search</text>
+  <text x="660" y="246" text-anchor="middle" fill="#94a3b8" font-size="10">Typo-Tolerant BM25</text>
+  <text x="660" y="262" text-anchor="middle" fill="#94a3b8" font-size="10">Facets &amp; Log Analytics</text>
+
+  <rect x="760" y="180" width="170" height="96" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="845" y="206" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="700">Qdrant / pgvector</text>
+  <text x="845" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11">Vector Database (HNSW)</text>
+  <text x="845" y="246" text-anchor="middle" fill="#94a3b8" font-size="10">Semantic AI Search</text>
+  <text x="845" y="262" text-anchor="middle" fill="#94a3b8" font-size="10">RAG &amp; Hybrid Filtering</text>
+
+  <!-- Row 2 Cards -->
+  <rect x="30" y="310" width="170" height="96" rx="10" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="115" y="336" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="700">Neo4j</text>
+  <text x="115" y="356" text-anchor="middle" fill="#cbd5e1" font-size="11">Native Graph DB</text>
+  <text x="115" y="376" text-anchor="middle" fill="#94a3b8" font-size="10">Multi-hop Traversals</text>
+  <text x="115" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">Fraud Rings &amp; Recs</text>
+
+  <rect x="215" y="310" width="170" height="96" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+  <text x="300" y="336" text-anchor="middle" fill="#facc15" font-size="14" font-weight="700">ClickHouse &amp; DuckDB</text>
+  <text x="300" y="356" text-anchor="middle" fill="#cbd5e1" font-size="11">Columnar OLAP</text>
+  <text x="300" y="376" text-anchor="middle" fill="#94a3b8" font-size="10">Billion-Row Rollups</text>
+  <text x="300" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">Parquet &amp; Local BI</text>
+
+  <rect x="395" y="310" width="170" height="96" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="480" y="336" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="700">TimescaleDB</text>
+  <text x="480" y="356" text-anchor="middle" fill="#cbd5e1" font-size="11">Time-Series Engine</text>
+  <text x="480" y="376" text-anchor="middle" fill="#94a3b8" font-size="10">IoT Telemetry &amp; Metrics</text>
+  <text x="480" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">Time-Bucket Rollups</text>
+
+  <rect x="575" y="310" width="170" height="96" rx="10" fill="#1e293b" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="660" y="336" text-anchor="middle" fill="#2dd4bf" font-size="14" font-weight="700">SQLite / Turso</text>
+  <text x="660" y="356" text-anchor="middle" fill="#cbd5e1" font-size="11">Embedded &amp; Edge SQL</text>
+  <text x="660" y="376" text-anchor="middle" fill="#94a3b8" font-size="10">Offline-First &amp; POS</text>
+  <text x="660" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">Zero-Latency Edge Reads</text>
+
+  <rect x="760" y="310" width="170" height="96" rx="10" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+  <text x="845" y="336" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Cassandra / ScyllaDB</text>
+  <text x="845" y="356" text-anchor="middle" fill="#cbd5e1" font-size="11">Wide-Column NoSQL</text>
+  <text x="845" y="376" text-anchor="middle" fill="#94a3b8" font-size="10">Massive Write Scale</text>
+  <text x="845" y="392" text-anchor="middle" fill="#94a3b8" font-size="10">Multi-Region Activity</text>
+
+  <text x="480" y="440" text-anchor="middle" fill="#64748b" font-size="11">Branch: database-learning-kit  |  Guides + Decision Matrix + Runnable Python Sandbox + Polyglot Queries</text>
+</svg>
