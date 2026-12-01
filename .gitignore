@@ -1,8 +1,22 @@
+# Dependencies & build outputs
 node_modules/
 .next/
 __pycache__/
 *.pyc
-*.parquet
+*.log
+
+# Private environment & secrets
 .env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local databases, state & generated data
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+*.bak
 commerce360/backend/data/
 commerce360/benchmarks/data/
